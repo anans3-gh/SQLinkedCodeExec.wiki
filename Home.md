@@ -12,7 +12,9 @@ I couldn't come up with a good name for the tool, so I decided to go with the fi
 The tool allows the user to:
 
 1- perform basic enumeration on MSSQL server(s)
+
 2- execute commands on the backend OS hosting the MSSQL server(s)
+
 3- It accepts user supplied credentials or leverages the access token of the logged-on user. 
 
 The basic syntax is:
