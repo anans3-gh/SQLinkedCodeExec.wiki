@@ -16,8 +16,9 @@ The tool allows the user to:
 3- It accepts user supplied credentials or leverages the access token of the logged-on user. 
 
 The basic syntax is:
-
-`SQLinkedCodeExec.exe /t <target> /user <username> /pass <password>  <command-to-run>`
+```
+SQLinkedCodeExec.exe /t <target> /user <username> /pass <password>  <command-to-run>
+```
 
 It currently supports the below options:
 
@@ -42,54 +43,66 @@ It currently supports the below options:
 
 Some usage examples include:
 
-To show the help menu
+1. To show the help menu
+```
+SQLinkedCodeExec.exe /?  - show's this help menu"
+```
 
-`SQLinkedCodeExec.exe /?  - show's this help menu"`
+2. To authenticate to a target MSSQL with username and password
+```
+SQLinkedCodeExec.exe /t <target name or IP> /user <username> /pass <password"
+```
 
-To authenticate to a target MSSQL with username and password
+3. To authenticate to a target MSSQL with current system token
+```
+SQLinkedCodeExec.exe /t <target name or IP> /user <username> /pass <password> /syscreds true"
+```
 
-`SQLinkedCodeExec.exe /t <target name or IP> /user <username> /pass <password"`
+4. To execute Code on target MSSQL server
+```
+SQLinkedCodeExec.exe /t <target name or IP> /user <username> /pass <password> /localexec true /codexec < Whatever - command - goes - here >"
+```
 
-To authenticate to a target MSSQL with current system token
-`SQLinkedCodeExec.exe /t <target name or IP> /user <username> /pass <password> /syscreds true"`
+5. To check if target MSSQL server has any links to another MSSQL server
+```
+SQLinkedCodeExec.exe /t <target name or IP>  /syscreds true /lnk true"`
+```
 
-To execute Code on target MSSQL server
+6. To execute Code on linked MSSQL server instance (sqlserv2) - Link 1
+```
+SQLinkedCodeExec.exe /t <target name or IP>  /syscreds true  /link1exec true /lnkedt sqlserv2 /codexec <powershell - enc...>"
+```
 
-`SQLinkedCodeExec.exe /t <target name or IP> /user <username> /pass <password> /localexec true /codexec < Whatever - command - goes - here >"`
+7. To impersonate sa account and execute Code on linked MSSQL server instance (sqlserv2) - Link 1"
+```
+SQLinkedCodeExec.exe /t <target name or IP> /syscreds true /lnk true /impersonate true /imp_user sa /imp_db msdb /codexec <powershell - enc>"
+```
 
-To check if target MSSQL server has any links to another MSSQL server
+8. To enumerate linked MSSQL server (sqlserv2) for additional links to other instances - Link 1"
+```
+SQLinkedCodeExec.exe /t <target name or IP> /syscreds true /lnkedt sqlserv2 /lnkedtcheck1 true"`
+```
 
-`SQLinkedCodeExec.exe /t <target name or IP>  /syscreds true /lnk true"`
+9. To check double linked server (sqlserv3) for the user we are operating as - Link 1"
+```
+SQLinkedCodeExec.exe /t <target name or IP> /syscreds true  /lnkedt sqlserv2 /lnkedtt sqlserv3 /lnkedtcheck2 true"
+```
 
-To execute Code on linked MSSQL server instance (sqlserv2) - Link 1
-
-`SQLinkedCodeExec.exe /t <target name or IP>  /syscreds true  /link1exec true /lnkedt sqlserv2 /codexec <powershell - enc...>"`
-
-To impersonate sa account and execute Code on linked MSSQL server instance (sqlserv2) - Link 1"
-
-`SQLinkedCodeExec.exe /t <target name or IP> /syscreds true /lnk true /impersonate true /imp_user sa /imp_db msdb /codexec <powershell - enc>"`
-
-To enumerate linked MSSQL server (sqlserv2) for additional links to other instances - Link 1"
-
-`SQLinkedCodeExec.exe /t <target name or IP> /syscreds true /lnkedt sqlserv2 /lnkedtcheck1 true"`
-
-To check double linked server (sqlserv3) for the user we are operating as - Link 1"
-
-`SQLinkedCodeExec.exe /t <target name or IP> /syscreds true  /lnkedt sqlserv2 /lnkedtt sqlserv3 /lnkedtcheck2 true"`
-
-To execute code on double linked server (sqlserv3)"
-
-`SQLinkedCodeExec.exe /t <target name or IP> /user someguy /pass somepass /syscreds true /lnk true  /link2exec true /lnkedt sqlserv2 /lnkedtt sqlserv3 /codexec <powershell - enc....>"`
+10. To execute code on double linked server (sqlserv3)"
+```
+SQLinkedCodeExec.exe /t <target name or IP> /user someguy /pass somepass /syscreds true /lnk true  /link2exec true /lnkedt sqlserv2 /lnkedtt sqlserv3 /codexec <powershell - enc....>"
+```
 
 
 The source code for the tool can be found on my github
 
 https://github.com/anans3-gh/SQLinkedCodeExec
 
-YouTube Video
+#### YouTube Video
 Below is a link to see the tool in action on my YouTube channel
 
 https://youtu.be/OHKPIPAtBmE
 
-References
+#### References
+
 https://github.com/chvancooten/OSEP-Code-Snippets
