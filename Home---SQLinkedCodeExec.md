@@ -83,10 +83,12 @@ To execute code on double linked server (sqlserv3)"
 
 
 The source code for the tool can be found on my github
+
 https://github.com/anans3-gh/SQLinkedCodeExec
 
 YouTube Video
 Below is a link to see the tool in action on my YouTube channel
+
 https://youtu.be/OHKPIPAtBmE
 
 References
